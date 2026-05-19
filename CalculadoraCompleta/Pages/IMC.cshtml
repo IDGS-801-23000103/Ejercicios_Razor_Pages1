@@ -1,0 +1,35 @@
+﻿@page
+@model CalculadoraCompleta.Pages.IMCModel
+@{
+    ViewData["Title"] = "Calculadora de IMC";
+}
+
+<h2>Índice de Masa Corporal (IMC)</h2>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMensaje))
+{
+    <div class="alert alert-danger">@Model.ErrorMensaje</div>
+}
+
+<form method="post">
+    <div class="form-group">
+        <label>Peso (kg):</label>
+        <input asp-for="PesoStr" class="form-control" placeholder="Ejemplo: 70.5 o 70,5" required />
+    </div>
+    <div class="form-group">
+        <label>Altura (m):</label>
+        <input asp-for="AlturaStr" class="form-control" placeholder="Ejemplo: 1.75 o 1,75" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Calcular IMC</button>
+</form>
+
+@if (Model.Calculado)
+{
+    <div class="mt-4">
+        <h3>Resultado</h3>
+        <p><strong>IMC:</strong> @Model.IMC.ToString("F2")</p>
+        <p><strong>Clasificación:</strong> @Model.Clasificacion</p>
+        <img src="@Model.ImagenRecomendacion" alt="Recomendación" style="max-width:300px;" />
+        <p><small>Coloca las imágenes en wwwroot/images/</small></p>
+    </div>
+}

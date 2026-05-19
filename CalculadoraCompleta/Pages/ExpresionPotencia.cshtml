@@ -1,0 +1,27 @@
+﻿@page
+@model CalculadoraCompleta.Pages.ExpresionPotenciaModel
+@{
+    ViewData["Title"] = "Evaluar (ax + by)^n";
+}
+
+<h2>Evaluación de expresión (ax + by)^n</h2>
+
+<form method="post">
+    <div class="row">
+        <div class="col-md-2"><label>a:</label><input asp-for="a" class="form-control" step="any" required /></div>
+        <div class="col-md-2"><label>b:</label><input asp-for="b" class="form-control" step="any" required /></div>
+        <div class="col-md-2"><label>x:</label><input asp-for="x" class="form-control" step="any" required /></div>
+        <div class="col-md-2"><label>y:</label><input asp-for="y" class="form-control" step="any" required /></div>
+        <div class="col-md-2"><label>n (entero):</label><input asp-for="n" class="form-control" type="number" step="1" required /></div>
+        <div class="col-md-2 align-self-end"><button type="submit" class="btn btn-primary">Calcular</button></div>
+    </div>
+</form>
+
+@if (Model.Calculado)
+{
+    <div class="mt-4">
+        <h3>Resultado</h3>
+        <p><strong>@Model.Expresion</strong></p>
+        <p><strong>Valor:</strong> @Model.Resultado</p>
+    </div>
+}
